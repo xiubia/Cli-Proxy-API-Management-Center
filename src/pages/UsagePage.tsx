@@ -40,6 +40,7 @@ import {
   getModelNamesFromUsage,
   getApiStats,
   getModelStats,
+  collectUsageDetails,
   filterUsageByTimeRange,
   type UsageTimeRange,
 } from '@/utils/usage';
@@ -249,6 +250,7 @@ export function UsagePage() {
     () => getModelStats(filteredUsage, modelPrices),
     [filteredUsage, modelPrices]
   );
+  const requestEventDetails = useMemo(() => collectUsageDetails(filteredUsage), [filteredUsage]);
   const hasPrices = Object.keys(modelPrices).length > 0;
 
   return (
@@ -395,7 +397,7 @@ export function UsagePage() {
       </div>
 
       <RequestEventsDetailsCard
-        usage={filteredUsage}
+        details={requestEventDetails}
         loading={loading}
         geminiKeys={config?.geminiApiKeys || []}
         claudeConfigs={config?.claudeApiKeys || []}

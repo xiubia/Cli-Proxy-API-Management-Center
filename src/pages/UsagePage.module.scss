@@ -925,10 +925,67 @@
 }
 
 .requestEventsTableWrapper {
-  overflow: auto;
-  max-height: 460px;
+  overflow-x: auto;
+  overflow-y: hidden;
   border: 1px solid var(--border-color);
   border-radius: $radius-md;
+  background: var(--bg-primary);
+}
+
+.requestEventsTableInner {
+  min-width: 1460px;
+}
+
+.requestEventsTableGrid {
+  display: grid;
+  align-items: center;
+}
+
+.requestEventsTableGridWithLatency {
+  grid-template-columns:
+    160px minmax(120px, 1fr) minmax(220px, 1.45fr) minmax(160px, 1fr) 84px 92px 88px repeat(5, minmax(96px, 1fr));
+}
+
+.requestEventsTableGridWithoutLatency {
+  grid-template-columns:
+    160px minmax(120px, 1fr) minmax(220px, 1.45fr) minmax(160px, 1fr) 84px 88px repeat(5, minmax(96px, 1fr));
+}
+
+.requestEventsTableHeader,
+.requestEventsTableBody {
+  > div {
+    min-width: 0;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+.requestEventsTableHeader {
+  background-color: var(--bg-secondary);
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-weight: 600;
+
+  > div {
+    white-space: nowrap;
+  }
+}
+
+.requestEventsTableBody {
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.requestEventsTableRow {
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--bg-tertiary);
+  }
+}
+
+.requestEventsVirtualList {
+  overflow-x: hidden !important;
 }
 
 .requestEventsTimestamp {

@@ -152,6 +152,27 @@
     "caring_night": "Burning the midnight oil? Don't forget to rest.",
     "system_overview": "System Overview"
   },
+  "server_status": {
+    "title": "Server Status",
+    "subtitle": "Monitor CPU, memory, disk, and runtime metrics in real time.",
+    "updated_at": "Updated at {{time}}",
+    "connection_required": "Connect to the server to view status metrics.",
+    "unsupported": "This server version does not support the /server-status endpoint yet.",
+    "load_failed": "Failed to load server status",
+    "cpu": "CPU",
+    "memory": "Memory",
+    "disk": "Disk",
+    "runtime": "Runtime",
+    "cores": "Cores",
+    "load_average": "Load",
+    "used": "Used",
+    "total": "Total",
+    "free": "Free",
+    "uptime": "Uptime",
+    "hostname": "Hostname",
+    "platform": "Platform",
+    "goroutines": "Goroutines/threads"
+  },
   "basic_settings": {
     "title": "Basic Settings",
     "debug_title": "Debug Mode",

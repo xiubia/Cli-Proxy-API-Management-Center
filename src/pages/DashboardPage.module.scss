@@ -280,6 +280,29 @@
   margin: 0 0 $spacing-md;
 }
 
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+
+  .sectionHeading {
+    margin-bottom: 4px;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    flex-direction: column;
+  }
+}
+
+.sectionSubheading {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .bentoGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -402,6 +425,217 @@
   color: var(--text-secondary);
   opacity: 0.7;
   margin-top: 2px;
+}
+
+// ─── Server Status Dashboard ────────────────────────────
+
+.serverStatusSection {
+  position: relative;
+  z-index: 1;
+  scroll-margin-top: calc(var(--header-height, 0px) + #{$spacing-md});
+  animation: cardEnter 0.4s ease-out 0.25s both;
+}
+
+.serverStatusActions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  flex-shrink: 0;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  @media (max-width: $breakpoint-mobile) {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+.serverStatusUpdated {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.serverStatusGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: $spacing-md;
+
+  @media (max-width: 980px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 620px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.serverMetricCard,
+.serverInfoCard,
+.serverStatusNotice {
+  border: 1px solid color-mix(in srgb, var(--border-color) 66%, transparent);
+  border-radius: $radius-lg;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--bg-primary) 86%, transparent),
+    color-mix(in srgb, var(--bg-secondary) 72%, transparent)
+  );
+  --glass-blur: 12px;
+  backdrop-filter: var(--glass-backdrop-filter);
+  -webkit-backdrop-filter: var(--glass-backdrop-filter);
+  box-shadow:
+    0 18px 42px rgb(0 0 0 / 0.1),
+    inset 0 1px 0 rgb(255 255 255 / 0.03);
+}
+
+.serverMetricCard,
+.serverInfoCard {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  min-height: 218px;
+  padding: $spacing-lg;
+}
+
+.serverMetricTop {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.serverMetricIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-md;
+  color: var(--primary-color);
+  background: color-mix(in srgb, var(--primary-color) 10%, var(--bg-secondary));
+}
+
+.serverMetricTitle {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.serverMetricBody {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  gap: $spacing-md;
+
+  @media (max-width: 420px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.serverMetricRing {
+  --metric-color: var(--primary-color);
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, var(--bg-primary) 58%, transparent 59%),
+    conic-gradient(
+      var(--metric-color) var(--metric-percent),
+      color-mix(in srgb, var(--border-color) 60%, transparent) 0
+    );
+  color: var(--text-primary);
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.serverMetricDetails,
+.serverInfoRows {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  min-width: 0;
+}
+
+.serverMetricDetail,
+.serverInfoRows > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+
+  span {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  strong {
+    min-width: 0;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.serverInfoCard {
+  grid-column: span 1;
+}
+
+.metricNormal {
+  .serverMetricRing {
+    --metric-color: #22c55e;
+  }
+}
+
+.metricWarning {
+  .serverMetricRing,
+  .serverMetricIcon {
+    --metric-color: #f59e0b;
+    color: #f59e0b;
+  }
+}
+
+.metricDanger {
+  .serverMetricRing,
+  .serverMetricIcon {
+    --metric-color: #ef4444;
+    color: #ef4444;
+  }
+}
+
+.metricMuted {
+  .serverMetricRing,
+  .serverMetricIcon {
+    --metric-color: var(--text-tertiary);
+    color: var(--text-tertiary);
+  }
+}
+
+.serverStatusNotice {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-lg;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.serverStatusNoticeError {
+  color: $error-color;
+  border-color: rgba($error-color, 0.26);
+  background: color-mix(in srgb, #ef4444 7%, var(--bg-primary));
 }
 
 // ─── Config Pills Section ───────────────────────────────

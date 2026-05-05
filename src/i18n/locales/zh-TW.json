@@ -152,6 +152,27 @@
     "caring_night": "夜深了，別忘了早點休息。",
     "system_overview": "系統概覽"
   },
+  "server_status": {
+    "title": "伺服器狀態",
+    "subtitle": "即時查看 CPU、記憶體、磁碟與執行資訊。",
+    "updated_at": "更新於 {{time}}",
+    "connection_required": "請先連線伺服器以查看狀態統計。",
+    "unsupported": "目前伺服器版本尚不支援 /server-status 狀態介面。",
+    "load_failed": "載入伺服器狀態失敗",
+    "cpu": "CPU",
+    "memory": "記憶體",
+    "disk": "磁碟",
+    "runtime": "執行資訊",
+    "cores": "核心數",
+    "load_average": "負載",
+    "used": "已用",
+    "total": "總量",
+    "free": "可用",
+    "uptime": "執行時長",
+    "hostname": "主機名稱",
+    "platform": "平台",
+    "goroutines": "協程/執行緒"
+  },
   "basic_settings": {
     "title": "基本設定",
     "debug_title": "除錯模式",

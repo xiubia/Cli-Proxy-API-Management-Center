@@ -152,6 +152,27 @@
     "caring_night": "Поздняя работа? Не забудьте отдохнуть.",
     "system_overview": "Обзор системы"
   },
+  "server_status": {
+    "title": "Состояние сервера",
+    "subtitle": "Мониторинг CPU, памяти, диска и runtime-метрик в реальном времени.",
+    "updated_at": "Обновлено в {{time}}",
+    "connection_required": "Подключитесь к серверу, чтобы увидеть метрики состояния.",
+    "unsupported": "Эта версия сервера пока не поддерживает endpoint /server-status.",
+    "load_failed": "Не удалось загрузить состояние сервера",
+    "cpu": "CPU",
+    "memory": "Память",
+    "disk": "Диск",
+    "runtime": "Runtime",
+    "cores": "Ядра",
+    "load_average": "Нагрузка",
+    "used": "Использовано",
+    "total": "Всего",
+    "free": "Свободно",
+    "uptime": "Время работы",
+    "hostname": "Хост",
+    "platform": "Платформа",
+    "goroutines": "Goroutines/потоки"
+  },
   "basic_settings": {
     "title": "Основные настройки",
     "debug_title": "Режим отладки",

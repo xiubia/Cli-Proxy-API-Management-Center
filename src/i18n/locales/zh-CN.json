@@ -152,6 +152,27 @@
     "caring_night": "夜深了，别忘了早些休息。",
     "system_overview": "系统概览"
   },
+  "server_status": {
+    "title": "服务器状态",
+    "subtitle": "实时查看 CPU、内存、磁盘与运行时信息。",
+    "updated_at": "更新于 {{time}}",
+    "connection_required": "请先连接服务器以查看状态统计。",
+    "unsupported": "当前服务器版本暂不支持 /server-status 状态接口。",
+    "load_failed": "加载服务器状态失败",
+    "cpu": "CPU",
+    "memory": "内存",
+    "disk": "磁盘",
+    "runtime": "运行时",
+    "cores": "核心数",
+    "load_average": "负载",
+    "used": "已用",
+    "total": "总量",
+    "free": "可用",
+    "uptime": "运行时长",
+    "hostname": "主机名",
+    "platform": "平台",
+    "goroutines": "协程/线程"
+  },
   "basic_settings": {
     "title": "基础设置",
     "debug_title": "调试模式",

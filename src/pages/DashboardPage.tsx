@@ -7,6 +7,7 @@ import {
   IconFileText,
   IconSatellite
 } from '@/components/ui/icons';
+import { ServerStatusDashboard } from '@/components/serverStatus/ServerStatusDashboard';
 import { useAuthStore, useConfigStore, useModelsStore } from '@/stores';
 import { apiKeysApi, providersApi, authFilesApi } from '@/services/api';
 import styles from './DashboardPage.module.scss';
@@ -354,6 +355,8 @@ export function DashboardPage() {
           ))}
         </div>
       </section>
+
+      <ServerStatusDashboard />
 
       {/* Config pills section */}
       {config && (
